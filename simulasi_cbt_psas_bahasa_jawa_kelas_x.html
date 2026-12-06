@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi CBT PSAS Bahasa Jawa Kelas X - SMK Hasyim Asy'ari Bojong</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --primary-light: #166534;
+      --primary-soft: #dcfce7;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header CBT */
+    .cbt-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-info h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-info p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .student-badge {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .timer-box {
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .timer-box.warning {
+      background: var(--danger);
+      color: #ffffff;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.78; }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    /* Login Card */
+    .login-card {
+      max-width: 560px;
+      margin: 36px auto;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .login-card h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .login-meta {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin: 14px 0 20px;
+      border-left: 4px solid var(--primary-light);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.15);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary-light);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-warning {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-warning:hover {
+      background: #92400e;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Exam Grid Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .question-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .q-number {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .q-topic-tag {
+      background: var(--info-soft);
+      color: var(--info);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .stimulus-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+      white-space: pre-line;
+    }
+
+    .stimulus-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #ffffff;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary-light);
+      background: #f0fdf4;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--primary-light);
+      color: #ffffff;
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 84px;
+    }
+
+    .sidebar-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+      border: 1px solid #94a3b8;
+    }
+
+    .dot.answered {
+      background: var(--primary-light);
+      border-color: var(--primary-light);
+    }
+
+    .dot.doubt {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .dot.active {
+      outline: 2px solid var(--info);
+      outline-offset: 1px;
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .num-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .num-btn:hover {
+      border-color: var(--primary-light);
+    }
+
+    .num-btn.answered {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+    }
+
+    .num-btn.doubt {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .num-btn.current {
+      box-shadow: 0 0 0 2.5px var(--info);
+      transform: scale(1.04);
+    }
+
+    /* Result Section */
+    .result-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .score-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-box .val {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-box .lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .review-item.correct {
+      border-left: 5px solid var(--primary-light);
+    }
+
+    .review-item.wrong {
+      border-left: 5px solid var(--danger);
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-status.ok {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-status.no {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .pembahasan-box {
+      margin-top: 10px;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .modal-box p {
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-info">
+      <h1>SIMULASI CBT PSAS — BAHASA JAWA KELAS X</h1>
+      <p>SMK Hasyim Asy'ari Bojong • Tahun Pelajaran 2026/2027 • 50 Soal Pilihan Ganda</p>
+    </div>
+    <div class="header-right">
+      <div id="studentBadge" class="student-badge hidden">Peserta: -</div>
+      <div id="timerBox" class="timer-box hidden">
+        <span>⏱</span>
+        <span id="timerText">90:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Halaman Awal / Identitas -->
+    <section id="loginScreen" class="login-card">
+      <h2>Latihan Soal PSAS Bahasa Jawa</h2>
+      <p style="color: var(--muted); font-size: 0.92rem;">
+        Disusun berdasarkan kisi-kisi Penilaian Sumatif Akhir Semester (PSAS) Kelas X.
+      </p>
+
+      <div class="login-meta">
+        <strong>Informasi Ujian:</strong><br />
+        • Jumlah Soal: <strong>50 Butir Pilihan Ganda</strong> (No. 1–50)<br />
+        • Alokasi Waktu Simulasi: <strong>90 Menit</strong><br />
+        • Nilai KKM: <strong>75</strong> (Jawaban otomatis tersimpan di browser)
+      </div>
+
+      <form id="startForm">
+        <div class="form-group">
+          <label for="studentName">Nama Lengkap Peserta</label>
+          <input type="text" id="studentName" placeholder="Contoh: Ahmad Fauzi" required />
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Rombel / Kelas</label>
+          <select id="studentClass" required>
+            <option value="">-- Pilih Kelas --</option>
+            <option value="X TJKT 1">X TJKT 1</option>
+            <option value="X TJKT 2">X TJKT 2</option>
+            <option value="X PPLG 1">X PPLG 1</option>
+            <option value="X PPLG 2">X PPLG 2</option>
+            <option value="X AKL">X AKL</option>
+            <option value="X Lainnya">Kelas X Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="studentAbsen">Nomor Absen</label>
+          <input type="number" id="studentAbsen" min="1" max="50" placeholder="Contoh: 12" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
+          Mulai Kerjakan Ujian (50 Soal)
+        </button>
+      </form>
+    </section>
+
+    <!-- Halaman Ujian -->
+    <section id="examScreen" class="exam-layout hidden">
+      <div class="question-card">
+        <div class="q-header">
+          <span id="qNumberLabel" class="q-number">Soal Nomor 1 dari 50</span>
+          <span id="qTopicTag" class="q-topic-tag">Teks Deskripsi</span>
+        </div>
+
+        <div id="stimulusBox" class="stimulus-box hidden">
+          <span class="stimulus-label">Wacan / Kutipan Teks</span>
+          <div id="stimulusContent"></div>
+        </div>
+
+        <div id="qText" class="q-text"></div>
+        <div id="optionsList" class="options-list"></div>
+
+        <div class="q-footer">
+          <div class="nav-group">
+            <button type="button" id="prevBtn" class="btn btn-secondary">← Sebelumnya</button>
+            <button type="button" id="nextBtn" class="btn btn-primary">Berikutnya →</button>
+          </div>
+          <button type="button" id="doubtBtn" class="btn btn-warning">⚑ Ragu-ragu</button>
+        </div>
+      </div>
+
+      <aside class="sidebar-card">
+        <div class="sidebar-title">Navigasi Nomor Soal</div>
+        <div class="legend">
+          <div class="legend-item"><span class="dot"></span> Belum dijawab</div>
+          <div class="legend-item"><span class="dot answered"></span> Terjawab</div>
+          <div class="legend-item"><span class="dot doubt"></span> Ragu-ragu</div>
+          <div class="legend-item"><span class="dot active"></span> Sedang dibuka</div>
+        </div>
+        <div id="numberGrid" class="number-grid"></div>
+        <div id="progressSummary" style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+          Terjawab: <strong>0</strong> / 50 soal
+        </div>
+        <button type="button" id="openFinishModalBtn" class="btn btn-danger" style="width: 100%;">
+          Selesai &amp; Kumpulkan Ujian
+        </button>
+      </aside>
+    </section>
+
+    <!-- Halaman Hasil & Pembahasan -->
+    <section id="resultScreen" class="hidden">
+      <div class="result-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+          <div>
+            <h2 style="color: var(--primary);">Hasil Simulasi PSAS Bahasa Jawa</h2>
+            <p id="resultIdentity" style="color: var(--muted); font-size: 0.92rem;"></p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="restartBtn" class="btn btn-primary">Ulangi Latihan</button>
+          </div>
+        </div>
+
+        <div class="score-banner">
+          <div class="stat-box">
+            <div id="finalScore" class="val">0</div>
+            <div class="lbl">Nilai Akhir (Skala 0–100)</div>
+          </div>
+          <div class="stat-box">
+            <div id="correctCount" class="val" style="color: var(--primary-light);">0</div>
+            <div class="lbl">Jawaban Benar</div>
+          </div>
+          <div class="stat-box">
+            <div id="wrongCount" class="val" style="color: var(--danger);">0</div>
+            <div class="lbl">Jawaban Salah / Kosong</div>
+          </div>
+          <div class="stat-box">
+            <div id="passStatus" class="val" style="font-size: 1.25rem;">-</div>
+            <div class="lbl">Keterangan (KKM 75)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <h3 style="color: var(--primary); margin-bottom: 16px;">Kunci Jawaban &amp; Pembahasan Lengkap (50 Soal)</h3>
+        <div id="reviewContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Konfirmasi Selesai -->
+  <div id="finishModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>Konfirmasi Pengumpulan Jawaban</h3>
+      <p id="modalSummaryText">
+        Apakah Anda yakin ingin mengakhiri dan mengumpulkan hasil latihan ujian sekarang?
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancelFinishBtn" class="btn btn-secondary">Kembali</button>
+        <button type="button" id="confirmFinishBtn" class="btn btn-danger">Ya, Kumpulkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        num: 1,
+        materi: "Teks Deskripsi",
+        stimulus: "Ing pinggir desa kuwi ana blumbang kang banyune bening banget nganti katon watu-watu cilik ing dhasare. Ing sakubenge blumbang tuwuh wit pring kang ngrembuyung gawe swasana adhem lan ayem.",
+        q: "Alasan kutipan kasebut kalebu teks deskripsi adhedhasar tujuane yaiku...",
+        options: {
+          A: "Ngajak pambaca supaya melu njaga lan ngresiki blumbang ing desa",
+          Btn: "",
+          B: "Nggambarake kahanan blumbang lan sakubenge kanthi rinci supaya pambaca kaya-kaya ndeleng lan ngrasakake dhewe",
+          C: "Nyritakake urutan kedadeyan wiwit esuk nganti sore ing pinggir blumbang",
+          D: "Mbantah panemu wong liya ngenani babagan kabersihan banyu blumbang",
+          E: "Menehi pituduh carane gawe blumbang ing pekarangan omah"
+        },
+        ans: "B",
+        pembahasan: "Tujuan utama teks deskripsi yaiku nggambarake objek, panggonan, utawa kahanan kanthi rinci lan cetha supaya pambaca kaya-kaya weruh, krungu, utawa ngrasakake piyambak."
+      },
+      {
+        num: 2,
+        materi: "Teks Deskripsi",
+        stimulus: "Omah joglo kuwi duweni saka guru papat saka kayu jati lawas kang ukirane alus lan ngresepake ati. Payone katon gagah, dene latar ngarepe jembar lan resik.",
+        q: "Titikan utama teks deskripsi kang katon saka isine teks ing dhuwur yaiku...",
+        options: {
+          A: "Nggunakake alur maju kang runtut adhedhasar wektu",
+          B: "Isine awujud pambujuk supaya wong tuku omah joglo",
+          C: "Nggambarake ciri-ciri fisik lan kahanan objek kanthi spesifik",
+          D: "Ngamot konflik batin antarane paraga utama lan paraga liya",
+          E: "Menehi urutan langkah-langkah mbangun omah tradhisional"
+        },
+        ans: "C",
+        pembahasan: "Teks deskripsi nduweni titikan nggambarake perangan utawa ciri objek kanthi rinci (kaya ukiran kayu jati, payon gagah, lan latar jembar)."
+      },
+      {
+        num: 3,
+        materi: "Teks Deskripsi",
+        stimulus: null,
+        q: "Ing ngisor iki ukara kang kalebu teks deskripsi yaiku...",
+        options: {
+          A: "Ayo padha ngirit banyu resik wiwit saiki supaya ora kekurangan ing mangsa ketiga!",
+          B: "Esuk mau Budi tangi jam lima, banjur adus, sarapan, lan mangkat sekolah numpak pit.",
+          C: "Srengenge esuk mancorong kuning keemasan, nyinari embun ing godhong-godhongan kang isih seger.",
+          D: "Pencemaran kali saya mundhak amarga akeh pabrik mbuwang limbah sembarangan.",
+          E: "Kaping pindho, siyapake godhong gedhang kanggo mbungkus adonan."
+        },
+        ans: "C",
+        pembahasan: "Pilihan C nggambarake kahanan esuk kanthi indrawi (cahya srengenge, embun, godhong seger). Pilihan A kalebu persuasi, B narasi, D eksposisi, lan E prosedur."
+      },
+      {
+        num: 4,
+        materi: "Teks Deskripsi",
+        stimulus: "Gamelan Jawa iku yen ditabuh kanthi laras pelog swarane katon lirih, alus, lan nrenyuhake ati. Bedane yen laras slendro, swarane luwih regeng lan nyenengake.",
+        q: "Adhedhasar cara panggambarane, kutipan teks kasebut nggunakake panggambaran kang nglibatake indra...",
+        options: {
+          A: "Pangganda (ambune)",
+          B: "Pangrungu (swarane)",
+          C: "Pangecep (rasane ilat)",
+          D: "Pandulu (warnane)",
+          E: "Panggrayang (kasar-aluse permukaan)"
+        },
+        ans: "B",
+        pembahasan: "Tembung 'ditabuh', 'swarane katon lirih, alus', lan 'swarane luwih regeng' nuduhake panggambaran liwat indra pangrungu."
+      },
+      {
+        num: 5,
+        materi: "Teks Deskripsi",
+        stimulus: "Sawise udan deres ing wengi kasebut, sawah-sawah ing sakiwa tengene dalan katon ijo royo-royo.",
+        q: "Gunane ungkapan 'ijo royo-royo' ing ukara kasebut kanggo nggambarake objek yaiku...",
+        options: {
+          A: "Nuduhake yen tanduran pari lagi garing lan layu amarga kurang banyu",
+          B: "Nggambarake warna ijo kang subur, warata, lan nyegerake pandulu ing area kang jembar",
+          C: "Nuduhake yen sawah wis wayahe dipanen lan wulene wus kuning",
+          D: "Nggambarake kahanan lemah kang garing lan pecah-pecah",
+          E: "Nuduhake yen swasana sawah sepi lan medeni"
+        },
+        ans: "B",
+        pembahasan: "Ungkapan 'ijo royo-royo' ing basa Jawa tegese ijo kang katon subur, seger, lan warata ing papan kang jembar."
+      },
+      {
+        num: 6,
+        materi: "Teks Deskripsi",
+        stimulus: null,
+        q: "Apa tujuane panulis nggambarake objek kanthi rinci ing sajroning teks deskripsi?",
+        options: {
+          A: "Supaya pambaca gampang nampa gagasan lan mbayangake objek kasebut kanthi cetha",
+          B: "Supaya pambaca setuju marang pendapat pribadine panulis",
+          C: "Supaya crita nduweni konflik kang ndadekake pambaca penasaran",
+          D: "Supaya pambaca bisa nindakake pakaryan kanthi bener",
+          E: "Supaya teks dadi luwih dawa lan akeh paragrafe"
+        },
+        ans: "A",
+        pembahasan: "Panggambaran kang rinci tujuane supaya pambaca bisa nangkep rincian objek lan mbayangake kahanane kanthi cetha."
+      },
+      {
+        num: 7,
+        materi: "Teks Persuasi",
+        stimulus: "Ayo padha ngulinakake maca buku paling sethithik telung puluh menit saben dina. Kanthi akeh maca, wawasan kita bakal jembar lan tetembungan basa Jawa saya sugih.",
+        q: "Alasan teks kasebut kalebu teks persuasi adhedhasar tujuane yaiku...",
+        options: {
+          A: "Nggambarake wangun fisik buku wulangan basa Jawa",
+          B: "Nyritakake pangalamane tokoh nalika maca ing perpustakaan",
+          C: "Mangaribawani lan ngajak pambaca supaya gelem nindakake pakulinan maca saben dina",
+          D: "Nerangake sejarah anane perpustakaan ing sekolah",
+          E: "Ngandharake data statistik jumlah siswa kang seneng maca"
+        },
+        ans: "C",
+        pembahasan: "Teks persuasi nduweni tujuan ngajak, mbujuk, utawa mangaribawani pambaca supaya nindakake utawa nyetujoni sawijining bab."
+      },
+      {
+        num: 8,
+        materi: "Teks Persuasi",
+        stimulus: null,
+        q: "Ukara ing ngisor iki kang ngandhut unsur persuasi yaiku...",
+        options: {
+          A: "Pameran seni rupa siswa digelar ing aula sekolah wiwit jam wolu esuk.",
+          B: "Mula saka kuwi, ayo bebarengan njaga resiking lingkungan sekolah supaya sinau tansah nyaman!",
+          C: "Batik tulis mbutuhake wektu suwe lan ketlatenan kang dhuwur.",
+          D: "Wingi sore ana angin gedhe kang ngrubuhake wit trembesi ing pinggir dalan.",
+          E: "Kapindho, lebokake gula pasir banjur udhak nganti rata."
+        },
+        ans: "B",
+        pembahasan: "Ukara B ngandhut tembung pangajak 'ayo bebarengan' kanggo ngajak tumindak becik."
+      },
+      {
+        num: 9,
+        materi: "Teks Persuasi",
+        stimulus: "Sumangga kita lestarinta basa lan budaya Jawa kanthi nggunakake unggah-ungguh basa kang trep ing saben dinane.",
+        q: "Tembung ing ukara kasebut kang fungsine dadi tembung pangajak yaiku...",
+        options: {
+          A: "Lestarinta",
+          B: "Sumangga",
+          C: "Basa",
+          D: "Unggah-ungguh",
+          E: "Saben"
+        },
+        ans: "B",
+        pembahasan: "Tembung 'sumangga' (utawa 'ayo', 'mangga') minangka tembung pangajak/panyaruwe kang alus ing basa Jawa."
+      },
+      {
+        num: 10,
+        materi: "Teks Persuasi",
+        stimulus: null,
+        q: "Ukara ing ngisor iki kang paling cetha nuduhake unsur persuasi sajroning teks yaiku...",
+        options: {
+          A: "Candi Borobudur dumunung ing Kabupaten Magelang, Jawa Tengah.",
+          B: "Ing mangsa rendheng, curah udan ing tlatah pagunungan cukup dhuwur.",
+          C: "Aja mbuwang sampah ing kalen, mangga dibuwang ing panggonan sampah kang wis cumawis!",
+          D: "Rini nggarap tugas kelompok bareng kanca-kancane ing omah.",
+          E: "Pasar tradisional biasane bukak luwih esuk tinimbang toko modern."
+        },
+        ans: "C",
+        pembahasan: "Ukara C cetha banget ngajak lan ngelingake pambaca ('Aja...', 'mangga...') supaya ora mbuwang sampah ing kalen."
+      },
+      {
+        num: 11,
+        materi: "Teks Persuasi",
+        stimulus: null,
+        q: "Ukara pangajak kang paling trep kanggo nuwuhake semangat sinau para siswa yaiku...",
+        options: {
+          A: "Ayo padha sregep sinau lan nyiapake dhiri wiwit saiki supaya gegayuhanmu bisa kagayuh!",
+          B: "Yen ora gelem sinau, mengko ora usah melu ujian ing sekolah.",
+          C: "Buku cathetan iku disimpen ing njero tas wae supaya ora lecek.",
+          D: "Ujian sekolah dianakake ing pungkasan semester gasal.",
+          E: "Kanca-kanca padha teka ing kelas nalika bel wis muni."
+        },
+        ans: "A",
+        pembahasan: "Pilihan A nggunakake pangajak positif ('Ayo padha sregep sinau...') kang nuwuhake motivasi lan semangat."
+      },
+      {
+        num: 12,
+        materi: "Teks Persuasi",
+        stimulus: null,
+        q: "Carane nguwatake pangajak ing teks persuasi supaya bisa ditampa lan dipercaya pambaca yaiku...",
+        options: {
+          A: "Nggunakake ukara kang muter-muter lan angel dingerteni tegese",
+          B: "Nyertakake alesan kang logis, fakta, utawa bukti nyata kang ndhukung pangajak",
+          C: "Mung ngandelake emosi nesu tanpa alesan kang cetha",
+          D: "Ngremehake panemune wong liya kanthi kasar",
+          E: "Nulis pangajak tanpa ngerti sapa target pambacane"
+        },
+        ans: "B",
+        pembahasan: "Pangajak bakal luwih dipercaya yen didhukung fakta, data, utawa alesan logis kang relevan karo kahanan pambaca."
+      },
+      {
+        num: 13,
+        materi: "Teks Narasi",
+        stimulus: "Wiwitane Raka ragu-ragu maju ing pentas geguritan. Nanging sawise dikuatake gurune, dheweke wani tampil lan pungkasane entuk pujian saka para penonton.",
+        q: "Kutipan kasebut bisa diidentifikasi minangka teks narasi adhedhasar...",
+        options: {
+          A: "Urutan kedadeyan saka wiwitan, pangembangan, nganti pungkasan crita",
+          B: "Rincian ukuran dawa lan amba panggung pentas",
+          C: "Daftar piranti kang dibutuhake nalika maca geguritan",
+          D: "Ukara pangajak supaya siswa melu lomba geguritan",
+          E: "Tabel biji lomba geguritan tingkat kabupaten"
+        },
+        ans: "A",
+        pembahasan: "Teks narasi katon saka anane paraga, kedadeyan, lan urutan wektu/alur crita kang runtut."
+      },
+      {
+        num: 14,
+        materi: "Teks Narasi",
+        stimulus: "Ing pojok perpustakaan sekolah kang tenang, Bagas mbukak buku kumpulan crita cekak sinambi nyathet tembung-tembung anyar ing bukune.",
+        q: "Latar panggonan adhedhasar kutipan crita ing dhuwur yaiku...",
+        options: {
+          A: "Ing kantin sekolah",
+          B: "Ing pojok perpustakaan sekolah",
+          C: "Ing lapangan upacara",
+          D: "Ing ruang guru",
+          E: "Ing omahe Bagas"
+        },
+        ans: "B",
+        pembahasan: "Katrangan papan/latar panggonan kasebut kanthi cetha ing ukara 'Ing pojok perpustakaan sekolah kang tenang'."
+      },
+      {
+        num: 15,
+        materi: "Narasi Ekspositoris",
+        stimulus: "Ki Hajar Dewantara madegake Taman Siswa ing tanggal 3 Juli 1922 minangka wujud perjuangan ing babagan pendidikan kanggo bangsa Indonesia.",
+        q: "Alasan teks ngenani tokoh kasebut kalebu narasi ekspositoris yaiku...",
+        options: {
+          A: "Critane mung karangan fiksi khayalan kang ora ana faktane",
+          B: "Tujuane ngajak pambaca tuku buku biografi tokoh",
+          C: "Nyritakake prastawa nyata lan menehi informasi faktual ngenani lelakon tokoh",
+          D: "Nggambarake swasana wengi ing njero kelas kanthi rinci",
+          E: "Ngandharake pacelathon lucu antarane paraga rekaan"
+        },
+        ans: "C",
+        pembahasan: "Narasi ekspositoris nyritakake prastawa kang bener-bener kedadeyan kanthi tujuan nambah kawruh lan informasi pambaca."
+      },
+      {
+        num: 16,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Tembung 'geguritan' asale saka tembung lingga 'gurit' kang tegese...",
+        options: {
+          A: "Nembangake lagu dolanan bocah",
+          B: "Nata utawa ngripta/ngarang ukara kang endah",
+          C: "Macakake pawarta ing radhio",
+          D: "Nulis layang kitir marang kanca",
+          E: "Maragakake paraga ing sandiwara"
+        },
+        ans: "B",
+        pembahasan: "Tembung 'gurit' tegese tatahan, tulisan, utawa anggitan/karangan kang dirakit kanthi endah."
+      },
+      {
+        num: 17,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Ing ngisor iki kang kalebu titikan geguritan gagrag lawas yaiku...",
+        options: {
+          A: "Ora kaiket pathokan guru gatra, guru wilangan, lan guru lagu",
+          B: "Biasane diwiwiti nganggo tembung pambuka 'sun gegurit'",
+          C: "Bahasane bebas lan sok nggunakake basa padinan modern",
+          D: "Ora merduli purwakanthi swara ing saben pungkasaning gatra",
+          E: "Wujude mesthi awujud gancaran utawa prosa"
+        },
+        ans: "B",
+        pembahasan: "Geguritan gagrag lawas kaiket paugeran tembang macapat lan asring diwiwiti tetembungan 'sun gegurit' utawa 'sun nggurit'."
+      },
+      {
+        num: 18,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Titikan pembeda geguritan gagrag anyar (modern) tinimbang gagrag lawas yaiku...",
+        options: {
+          A: "Wajib nggunakake tembung 'sun gegurit' ing wiwitan bait",
+          B: "Wajib kaiket guru gatra lan guru wilangan kang ajeg saben larik",
+          C: "Luwih bebas ora kaiket paugeran tembang macapat, nanging tetep ngutamakake kaendahan basa",
+          D: "Kudu ditembangake nganggo gamelan laras slendro pathet sanga",
+          E: "Ora kena ngandhut piwulang utawa amanat"
+        },
+        ans: "C",
+        pembahasan: "Geguritan gagrag anyar ucul saka kaiket paugeran tembang macapat, nanging tetep ngugemi kaendahan tetembungan lan makna."
+      },
+      {
+        num: 19,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Ing ngisor iki kang kalebu unsur batin geguritan yaiku...",
+        options: {
+          A: "Purwakanthi, lelewaning basa, lan surasa/amanat",
+          B: "Tema, rasa, nada, lan amanat",
+          C: "Diksi, tipografi, lan enjambemen",
+          D: "Wicara, wiraga, lan wirama",
+          E: "Rima, bait, lan larik"
+        },
+        ans: "B",
+        pembahasan: "Unsur batin geguritan dumadi saka papat bab pokok: tema, rasa (sikep/pangrasane panyerat), nada (swasana/sikep marang pambaca), lan amanat."
+      },
+      {
+        num: 20,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Kang kalebu unsur fisik geguritan yaiku...",
+        options: {
+          A: "Amanat lan tema",
+          B: "Rasa lan nada",
+          C: "Diksi (pilihan tembung), lelewaning basa, purwakanthi, lan tipografi",
+          D: "Wirasa lan wiraga",
+          E: "Paraga lan watak"
+        },
+        ans: "C",
+        pembahasan: "Unsur fisik geguritan yaiku unsur kang bisa dideleng lan diwaca langsung wujud lan basane, kayata diksi, lelewaning basa, purwakanthi, lan tipografi."
+      },
+      {
+        num: 21,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Bedane tema lan nada ing sajroning geguritan yaiku...",
+        options: {
+          A: "Tema iku gagasan pokok/underaning crita, dene nada iku swasana utawa sikep panyerat kang katon marang pambaca",
+          B: "Tema iku cacahing wanda, dene nada iku swara ing pungkasaning gatra",
+          C: "Tema iku obahe awak, dene nada iku obahe lambe",
+          D: "Tema iku piwulang becik, dene nada iku jenenge pangripta",
+          E: "Ora ana bedane amarga tegese padha persis"
+        },
+        ans: "A",
+        pembahasan: "Tema minangka gagasan dhasar geguritan, dene nada nuduhake sikep/swasana batin pangripta marang pambaca (contone: ngguroni, nelangsa, ngajak, utawa nyemoni)."
+      },
+      {
+        num: 22,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Tegese wiraga lan wirasa nalika maca geguritan yaiku...",
+        options: {
+          A: "Wiraga tegese cetha-orane pocapan; wirasa tegese dawa-cendhake swara",
+          B: "Wiraga tegese obahe awak lan pasemon; wirasa tegese panghayatan lan pangrasane jiwa marang isi geguritan",
+          C: "Wiraga tegese irama tembang; wirasa tegese cacahing gatra",
+          D: "Wiraga tegese volume swara; wirasa tegese cepet-aloning maca",
+          E: "Wiraga tegese ngadeg jejeg; wirasa tegese ngguyu banter"
+        },
+        ans: "B",
+        pembahasan: "Ing maca geguritan, wiraga magepokan karo gerak awak/ekspresi fisik, dene wirasa magepokan karo penghayatan lan rasa batin."
+      },
+      {
+        num: 23,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Gunane ekspresi utawa wirasa nalika maca geguritan yaiku...",
+        options: {
+          A: "Supaya pambaca utawa pamireng bisa ngrasakake emosi lan pesen kang dikarepake pangripta",
+          B: "Supaya maca geguritan bisa rampung luwih cepet",
+          C: "Supaya ora perlu apal isine geguritan",
+          D: "Supaya swarane dadi serak lan ora keprungu",
+          E: "Supaya bisa ngowahi isine geguritan sakarepe dhewe"
+        },
+        ans: "A",
+        pembahasan: "Wirasa/ekspresi njalari pesen batin lan emosi sajroning geguritan bisa nyambung lan dirasakake dening para pamireng."
+      },
+      {
+        num: 24,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Tegese guru wilangan ing geguritan gagrag lawas yaiku...",
+        options: {
+          A: "Tibane swara ing pungkasaning gatra",
+          B: "Cacahe gatra ing saben sapada (bait)",
+          C: "Cacahe wanda (suku kata) ing saben sagatra (baris)",
+          D: "Cacahe pada ing sakabehing geguritan",
+          E: "Paugeran nggunakake basa krama inggil"
+        },
+        ans: "C",
+        pembahasan: "Guru wilangan tegese cacahe wanda (suku kata) ing saben sagatra."
+      },
+      {
+        num: 25,
+        materi: "Geguritan",
+        stimulus: "Ngger putuku...
+Wektu mlaku terus tanpa nolih mburi
+Yen sliramu sembrana ing dina iki
+Esuk bakal krasa abot kang disandhang
+Mula tandurana kabecikan wiwit saiki.",
+        q: "Amanat kang kinandhut ing geguritan kasebut adhedhasar isine yaiku...",
+        options: {
+          A: "Wektu bisa diputer bali yen awake dhewe lali",
+          B: "Kita kudu migunakake wektu kanthi becik lan nandur kabecikan wiwit saiki supaya ora getun ing tembe",
+          C: "Ora perlu mikirake dina esuk amarga isih adoh",
+          D: "Wektu kang wis kliwat ora perlu dieling-eling maneh",
+          E: "Kabecikan mung perlu ditindakake nalika wis tuwa"
+        },
+        ans: "B",
+        pembahasan: "Amanate yaiku ngelingake supaya ora sembrana lan tansah nandur kabecikan wiwit saiki amarga wektu terus lumaku."
+      },
+      {
+        num: 26,
+        materi: "Pawarta",
+        stimulus: "Kanggo nguri-uri kesenian tradhisional ing lingkungan sekolah, SMK Hasyim Asy'ari Bojong nganakake pagelaran seni budaya Jawa kang dirawuhi para siswa, guru, lan warga sekitar.",
+        q: "Unsur 'why' (mengapa) ing pawarta kasebut katon saka babagan...",
+        options: {
+          A: "SMK Hasyim Asy'ari Bojong",
+          B: "Para siswa, guru, lan warga sekitar",
+          C: "Kanggo nguri-uri kesenian tradhisional ing lingkungan sekolah",
+          D: "Pagelaran seni budaya Jawa",
+          E: "Wektu esuk nalika acara diwiwiti"
+        },
+        ans: "C",
+        pembahasan: "Unsur 'why' (geneya/mengapa) nuduhake alesan utawa tujuane prastawa kasebut dianakake, yaiku kanggo nguri-uri kesenian tradhisional."
+      },
+      {
+        num: 27,
+        materi: "Pawarta",
+        stimulus: "Pelatihan membatik kanggo siswa kelas X dianakake ing Gedung Serbaguna SMK Hasyim Asy'ari Bojong dina Selasa kepungkur.",
+        q: "Papan dumadine kagiyatan adhedhasar teks pawarta kasebut yaiku...",
+        options: {
+          A: "Ing Aula Kecamatan Bojong",
+          B: "Ing Gedung Serbaguna SMK Hasyim Asy'ari Bojong",
+          C: "Ing Pendapa Kabupaten",
+          D: "Ing Sanggar Seni Desa",
+          E: "Ing Lapangan Olahraga"
+        },
+        ans: "B",
+        pembahasan: "Papan panggonane kagiyatan kasebut kanthi cetha ing ukara 'ing Gedung Serbaguna SMK Hasyim Asy'ari Bojong'."
+      },
+      {
+        num: 28,
+        materi: "Pawarta",
+        stimulus: "Lomba maca geguritan lan sesorah basa Jawa digelar kanggo nuwuhake rasa tresna marang basa ibu sarta ngasah kaprigelan micara para siswa.",
+        q: "Latar mburi utawa tujuane kagiyatan kasebut adhedhasar pawarta yaiku...",
+        options: {
+          A: "Kanggo ngurangi jam pelajaran basa Jawa ing kelas",
+          B: "Kanggo nuwuhake rasa tresna marang basa ibu lan ngasah kaprigelan micara siswa",
+          C: "Kanggo ngganti jadwal ujian akhir semester",
+          D: "Kanggo ngedol karcis marang masyarakat umum",
+          E: "Kanggo milih ketua kelas anyar"
+        },
+        ans: "B",
+        pembahasan: "Tujuane kasebut langsung ing wacan, yaiku nuwuhake rasa tresna marang basa ibu lan ngasah kaprigelan micara siswa."
+      },
+      {
+        num: 29,
+        materi: "Pawarta",
+        stimulus: null,
+        q: "Kaprigelan maca pawarta kang magepokan karo pamedhoting frasa utawa tembung supaya maknane ora owah diarani...",
+        options: {
+          A: "Pakecapan (lafal)",
+          B: "Pamedhoting ukara / intonasi / jeda kang trep",
+          C: "Tipografi",
+          D: "Sinopsis",
+          E: "Alur crita"
+        },
+        ans: "B",
+        pembahasan: "Nalika maca pawarta, pamedhoting frasa/jeda lan intonasi kudu trep supaya ora medhot makna ing satengahing tembung utawa gatra informasi."
+      },
+      {
+        num: 30,
+        materi: "Pawarta",
+        stimulus: "Pemkab lan komunitas pemuda ing desa mbukak pasar murah sembako kanggo mbantu warga ngadhepi mundhake rega kebutuhan pokok.",
+        q: "Isi utawa pokok pawarta kang diandharake ing kutipan kasebut yaiku...",
+        options: {
+          A: "Cara masak sembako supaya luwih irit",
+          B: "Pambukakane pasar murah sembako kanggo mbantu warga nalika rega kebutuhan pokok mundhak",
+          C: "Crita sejarah pasar tradhisional ing kutha",
+          D: "Larangan dodolan sembako ing pinggir dalan",
+          E: "Jadwal panen pari ing desa"
+        },
+        ans: "B",
+        pembahasan: "Pokok pawarta yaiku anane pasar murah sembako kanggo mbantu warga ngadhepi mundhake rega kebutuhan pokok."
+      },
+      {
+        num: 31,
+        materi: "Pawarta",
+        stimulus: "Kesenian tari Jangkrik Ngenthir dadi salah sawijining tontonan rakyat kang narik kawigaten amarga dipentasake dening kelompok kesenian lokal kanthi semangat.",
+        q: "Adhedhasar kawruh budaya lan wacan pawarta, tari Jangkrik Ngenthir dibawokake dening...",
+        options: {
+          A: "Kelompok kesenian tradhisional / paguyuban seni rakyat setempat",
+          B: "Kanca-kanca saka manca negara wae",
+          C: "Robot otomatis ing panggung modern",
+          D: "Para wasit bal-balan",
+          E: "Pedagang asongan ing stasiun"
+        },
+        ans: "A",
+        pembahasan: "Kesenian rakyat kaya tari Jangkrik Ngenthir dipentasake dening kelompok kesenian / paguyuban seni lokal."
+      },
+      {
+        num: 32,
+        materi: "Pawarta",
+        stimulus: null,
+        q: "Piranti musik kang lumrahe ngiringi pementasan tari tradhisional rakyat kaya tari Jangkrik Ngenthir yaiku...",
+        options: {
+          A: "Piano klasik lan biola orkestra",
+          B: "Tabuhan gamelan / kendhang, gong, lan piranti tradhisional pengiring",
+          C: "Gitar listrik lan drum band modern",
+          D: "Saksofon lan terompet jazz",
+          E: "Keyboard elektronik tanpa swara"
+        },
+        ans: "B",
+        pembahasan: "Tari tradhisional Jawa diiringi tabuhan gamelan / piranti musik tradhisional kayata kendhang, gong, lan kempul."
+      },
+      {
+        num: 33,
+        materi: "Pawarta",
+        stimulus: null,
+        q: "Ing pementasan tari jaran kepang / seni rakyat gegayutan karo tari Jangkrik Ngenthir, cacahing penari jaran kepang ing sajroning pagelaran...",
+        options: {
+          A: "Dipentasake kanthi formasi kelompok penari kang kompak manut iringan musik",
+          B: "Mung siji wong lan ora kena obah",
+          C: "Wajib cacahe satus wong ing sakpanggung",
+          D: "Ora nganggo properti jaran kepang babar pisan",
+          E: "Mung dilakokake nalika wengi sepi tanpa penonton"
+        },
+        ans: "A",
+        pembahasan: "Penari jaran kepang ing pementasan kesenian rakyat tampil kanthi formasi kelompok kang kompak ngetutake irama tabuhan."
+      },
+      {
+        num: 34,
+        materi: "Pawarta",
+        stimulus: "Ing sela-selane pagelaran, keprungu celathon guyon saka warga kang nggawe pepanthan seni lan penonton padha gumuyu.",
+        q: "Tegese tembung 'celathon' lan 'pepanthan' adhedhasar konteks ukara kasebut yaiku...",
+        options: {
+          A: "Celathon = omongan/celetukan; pepanthan = kelompok/paguyuban",
+          B: "Celathon = tangisan; pepanthan = panggung",
+          C: "Celathon = tarian; pepanthan = busana",
+          D: "Celathon = gamelan; pepanthan = karcis",
+          E: "Celathon = wengi; pepanthan = esuk"
+        },
+        ans: "A",
+        pembahasan: "'Celathon' tegese omongan utawa celetukan, dene 'pepanthan' tegese kelompok, golongan, utawa paguyuban."
+      },
+      {
+        num: 35,
+        materi: "Pawarta",
+        stimulus: "Kepala Dinas Kebudayaan resmi mbukak Festival Seni Tradisional ing Alun-alun dina Minggu (6/12) esuk kanggo ngrembakake potensi seniman lokal.",
+        q: "Perangan wacan kasebut kang kalebu 'lead' (teras pawarta) yaiku...",
+        options: {
+          A: "Ngamot informasi paling wigati ing wiwitan pawarta (sapa, apa, kapan, ing ngendi, geneya)",
+          B: "Mung dadi panutup pawarta kang isine panyuwun pangapura",
+          C: "Dadi dhaptar jeneng sponsor acara ing bagean pungkasan",
+          D: "Mung ngandharake ramalan cuaca sesuk",
+          E: "Ora ana gegayutane karo isi pawarta"
+        },
+        ans: "A",
+        pembahasan: "'Lead' utawa teras pawarta dumunung ing paragraf kapisan kang ngemot ringkesan fakta paling wigati (5W + 1H)."
+      },
+      {
+        num: 36,
+        materi: "Pawarta",
+        stimulus: null,
+        q: "Titikan utawa sifat pawarta kang bener adhedhasar pratelan ing ngisor iki yaiku...",
+        options: {
+          A: "Faktual, aktual, objektif, lan mupangati tumrap masyarakat",
+          B: "Reboisasi khayalan lan adhedhasar gosip durung mesthi benere",
+          C: "Mihak salah siji pihak kanthi ora adil lan mblenjani fakta",
+          D: "Kedadeyane wis puluhan taun kepungkur lan ora anyar maneh",
+          E: "Digawe mung kanggo ngapusi pambaca"
+        },
+        ans: "A",
+        pembahasan: "Pawarta kang becik kudu aktual (anyar/hangat), faktual (adhedhasar fakta), objektif, lan narik kawigaten."
+      },
+      {
+        num: 37,
+        materi: "Pawarta",
+        stimulus: "Saben dina Setu, sanggar budaya ing desa nganakake latihan karawitan gratis kanggo bocah-bocah sekolah supaya bisa nabuh gamelan dhasar.",
+        q: "Pratelan kang jumbuh karo isine kutipan pawarta kasebut yaiku...",
+        options: {
+          A: "Latihan karawitan dianakake saben dina Minggu sore",
+          B: "Bocah-bocah sekolah kudu mbayar larang kanggo melu latihan",
+          C: "Sanggar budaya menehi latihan karawitan gratis saben dina Setu kanggo bocah sekolah",
+          D: "Latihan karawitan mung kanggo wong diwasa wae",
+          E: "Ora ana bocah sekolah kang melu latihan karawitan"
+        },
+        ans: "C",
+        pembahasan: "Pratelan C cocog karo isi teks: rutin saben dina Setu, gratis, lan kanggo bocah sekolah sinau gamelan dhasar."
+      },
+      {
+        num: 38,
+        materi: "Jenis Teks",
+        stimulus: null,
+        q: "Ing pasinaon teks, jinising teks bisa dipilah adhedhasar ancas utawa tujuane nulis, kayata...",
+        options: {
+          A: "Deskripsi, narasi, eksposisi, argumentasi, lan persuasi",
+          B: "Mung teks geguritan lan tembang dolanan wae",
+          C: "Mung teks layang ulem lan iklan baris",
+          D: "Mung teks dongeng kewan (fabel)",
+          E: "Mung teks pitutur luhur"
+        },
+        ans: "A",
+        pembahasan: "Lima jinising teks utama adhedhasar ancas/tujuane yaiku deskripsi, narasi, eksposisi, argumentasi, lan persuasi."
+      },
+      {
+        num: 39,
+        materi: "Jenis Teks",
+        stimulus: null,
+        q: "Jinis teks kang nduweni ancas utama nggambarake sawijining objek, papan, utawa barang kanthi rinci yaiku...",
+        options: {
+          A: "Teks persuasi",
+          B: "Teks narasi",
+          C: "Teks deskripsi",
+          D: "Teks argumentasi",
+          E: "Teks prosedur"
+        },
+        ans: "C",
+        pembahasan: "Teks deskripsi nduweni tujuan nggambarake objek kanthi rinci supaya pambaca kaya-kaya ngrasakake lan weruh dhewe."
+      },
+      {
+        num: 40,
+        materi: "Jenis Teks",
+        stimulus: null,
+        q: "Bedane pokok antarane teks narasi lan teks argumentasi yaiku...",
+        options: {
+          A: "Teks narasi nyritakake prastawa/kedadeyan kanthi runtut; teks argumentasi ngandharake panemu kang dikuatake bukti/alesan kanggo mbuktekake kabeneran",
+          B: "Teks narasi mesthi nganggo basa Jawa ngoko; teks argumentasi mesthi nganggo basa krama alus",
+          C: "Teks narasi ora duwe paraga; teks argumentasi mesthi awujud geguritan",
+          D: "Teks narasi mung isi resep masakan; teks argumentasi mung isi jadwal piket",
+          E: "Ora ana bedane antarane narasi lan argumentasi"
+        },
+        ans: "A",
+        pembahasan: "Narasi fokus marang urutan kedadeyan/crita, dene argumentasi fokus marang mbuktekake lan nguwatake panemu kanthi bukti/alasan."
+      },
+      {
+        num: 41,
+        materi: "Teks Eksposisi",
+        stimulus: "Tanduran herbal kaya jahe, kunir, lan temulawak akeh ditandur ing pekarangan amarga nduweni khasiat kanggo njaga daya tahan awak lan gampang dibudidayakake.",
+        q: "Teks kasebut kalebu teks eksposisi amarga andharane...",
+        options: {
+          A: "Bersifat informatif lan faktual kanggo menehi panjelasan/kawruh marang pambaca",
+          B: "Isine crita rekaan ngenani peri ing tengah alas",
+          C: "Mung ngajak pambaca supaya tuku jamu ing pasar",
+          D: "Ngamot pacelathon drama antarane rong paraga",
+          E: "Nggunakake paugeran guru gatra lan guru lagu"
+        },
+        ans: "A",
+        pembahasan: "Teks eksposisi ngandharake informasi utawa gagasan kanthi cetha, objektif, lan adhedhasar fakta supaya nambah kawruh pambaca."
+      },
+      {
+        num: 42,
+        materi: "Teks Deskripsi",
+        stimulus: "Kesenian barong minangka salah siji seni pertunjukan rakyat kang misuwur ing tlatah Jawa Tengah, mligine ing Kabupaten Blora. Wujud barongane gagah kanthi hiasan wulu, manik-manik, lan iringan gamelan kang gumuruh.",
+        q: "Adhedhasar struktur lan isine, wacan ngenani kesenian barong kasebut kalebu teks...",
+        options: {
+          A: "Teks deskripsi",
+          B: "Teks persuasi",
+          C: "Teks prosedur",
+          D: "Teks panyandra manten",
+          E: "Teks pidhato perpisahan"
+        },
+        ans: "A",
+        pembahasan: "Wacan kasebut nggambarake objek kesenian barong lan kahanane kanthi rinci, mula kalebu teks deskripsi."
+      },
+      {
+        num: 43,
+        materi: "Teks Deskripsi",
+        stimulus: "Ing Kabupaten Blora, kesenian barong misuwur banget amarga dadi bagean saka identitas budaya masyarakat sarta asring dipentasake ing macem-macem adicara adat lan hiburan rakyat.",
+        q: "Alesan kesenian barong misuwur ing Kabupaten Blora adhedhasar wacan yaiku...",
+        options: {
+          A: "Amarga dadi bagean identitas budaya masyarakat lan kerep dipentasake ing adicara adat sarta hiburan rakyat",
+          B: "Amarga mung dipentasake sepisan saben sepuluh taun",
+          C: "Amarga dilarang ditonton dening masyarakat sekitar",
+          D: "Amarga ora duwe iringan musik babar pisan",
+          E: "Amarga asal-usule saka njaba pulo Jawa"
+        },
+        ans: "A",
+        pembahasan: "Kasenian barong misuwur ing Blora amarga dadi bagean identitas budaya lokal lan asring dipentasake ing maneka adicara."
+      },
+      {
+        num: 44,
+        materi: "Geguritan",
+        stimulus: "Sun gegurit kahanan alam ing wayah esuk,
+Angin sumilir angusap pipi,
+Manuk-manuk padha ngoceh saut-sautan.",
+        q: "Geguritan kang diwiwiti nganggo tetembungan 'sun gegurit' kalebu jinis geguritan...",
+        options: {
+          A: "Gagrag lawas (tradisional)",
+          B: "Gagrag anyar bebas (kontemporer)",
+          C: "Gancaran / prosa lugas",
+          D: "Pawarta cetak",
+          E: "Artikel ilmiah"
+        },
+        ans: "A",
+        pembahasan: "Tetembungan pambuka 'sun gegurit' minangka titikan khas geguritan gagrag lawas."
+      },
+      {
+        num: 45,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Jinis geguritan kang isih kaiket paugeran (pathokan) tartamtu kayata cacahing gatra, guru wilangan, lan guru lagu yaiku...",
+        options: {
+          A: "Geguritan gagrag lawas",
+          B: "Geguritan bebas modern",
+          C: "Crita cekak",
+          D: "Teks eksposisi",
+          E: "Layang pribadi"
+        },
+        ans: "A",
+        pembahasan: "Geguritan gagrag lawas isih kaiket paugeran kaya cacahe gatra, guru wilangan, lan guru lagu."
+      },
+      {
+        num: 46,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Gunane milih tembung (diksi) kang trep ing sajroning geguritan yaiku...",
+        options: {
+          A: "Kanggo nuwuhake kaendahan, rasa, lan makna kang jero sanajan tembunge winates",
+          B: "Kanggo nggawe pambaca bingung karo isine",
+          C: "Kanggo nambah cacahing kaca buku wae",
+          D: "Kanggo ngilangi teges sejatine geguritan",
+          E: "Supaya ora perlu nggatekake pambaca"
+        },
+        ans: "A",
+        pembahasan: "Pilihan tembung kang trep ing geguritan ngasilake kaendahan esthétis lan ngemot makna kang padhet sarta jero."
+      },
+      {
+        num: 47,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Ing ngisor iki kang DUDU kalebu struktur batin geguritan yaiku...",
+        options: {
+          A: "Tema",
+          B: "Rasa",
+          C: "Nada",
+          D: "Tipografi (tata tulis/wujude larik lan bait)",
+          E: "Amanat"
+        },
+        ans: "D",
+        pembahasan: "Tipografi iku kalebu struktur/unsur fisik geguritan, dene tema, rasa, nada, lan amanat kalebu struktur batin."
+      },
+      {
+        num: 48,
+        materi: "Maca Geguritan",
+        stimulus: null,
+        q: "Ing babagan maca geguritan, kang diarani 'wicara' yaiku...",
+        options: {
+          A: "Kejelasan lan bener-lupute pocapan/lafal tembung nalika diucapake",
+          B: "Obahe tangan lan sikil nalika ngadeg",
+          C: "Werna klambi kang diagem nalika tampil",
+          D: "Cacahe bait ing buku geguritan",
+          E: "Jenenge pangripta geguritan"
+        },
+        ans: "A",
+        pembahasan: "'Wicara' (utawa olah swara/pocapan) gegayutan karo cetha lan benere pengucapan tembung/fonem supaya gampang dingerteni."
+      },
+      {
+        num: 49,
+        materi: "Maca Geguritan",
+        stimulus: null,
+        q: "Aspek 'wirasa' adhedhasar panghayatan isi geguritan katon nalika pamaos geguritan...",
+        options: {
+          A: "Bisa ngrasakake lan nggambarake swasana sedhih, bungah, semangat, utawa trenyuh jumbuh karo isine",
+          B: "Mung maca cepet tanpa nggatekake tegese ukara",
+          C: "Ndelok jam tangan bola-bali nalika maca",
+          D: "Ora gelem ngrungokake swarane dhewe",
+          E: "Ngganti irah-irahan geguritan sakarepe"
+        },
+        ans: "A",
+        pembahasan: "Wirasa nuduhake kemampuan ngresepi lan ngrasakake isi batin geguritan saengga swasana atine trep karo surasane."
+      },
+      {
+        num: 50,
+        materi: "Geguritan",
+        stimulus: null,
+        q: "Unsur fisik kang katon langsung ing wangun panulisane geguritan (kayata susunan larik, bait, spasi, utawa rata kiwa/tengah) diarani...",
+        options: {
+          A: "Amanat",
+          B: "Tipografi",
+          C: "Wirasa",
+          D: "Tema",
+          E: "Sudut pandang"
+        },
+        ans: "B",
+        pembahasan: "Tipografi yaiku tata rupa utawa wangun panulisan geguritan ing kertas/layar, kayata susunan gatra, pada, lan spasi."
+      }
+    ];
+
+    const TOTAL_QUESTIONS = QUESTIONS.length;
+    const DURATION_SECONDS = 90 * 60; // 90 menit
+
+    let state = {
+      student: { name: "", kelas: "", absen: "" },
+      currentIndex: 0,
+      answers: Array(TOTAL_QUESTIONS).fill(null),
+      doubts: Array(TOTAL_QUESTIONS).fill(false),
+      remainingSeconds: DURATION_SECONDS,
+      timerInterval: null,
+      finished: false
+    };
+
+    const loginScreen = document.getElementById("loginScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const studentBadge = document.getElementById("studentBadge");
+    const timerBox = document.getElementById("timerBox");
+    const timerText = document.getElementById("timerText");
+
+    const qNumberLabel = document.getElementById("qNumberLabel");
+    const qTopicTag = document.getElementById("qTopicTag");
+    const stimulusBox = document.getElementById("stimulusBox");
+    const stimulusContent = document.getElementById("stimulusContent");
+    const qText = document.getElementById("qText");
+    const optionsList = document.getElementById("optionsList");
+    const numberGrid = document.getElementById("numberGrid");
+    const progressSummary = document.getElementById("progressSummary");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const doubtBtn = document.getElementById("doubtBtn");
+    const openFinishModalBtn = document.getElementById("openFinishModalBtn");
+    const finishModal = document.getElementById("finishModal");
+    const modalSummaryText = document.getElementById("modalSummaryText");
+    const cancelFinishBtn = document.getElementById("cancelFinishBtn");
+    const confirmFinishBtn = document.getElementById("confirmFinishBtn");
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        if (state.finished) {
+          clearInterval(state.timerInterval);
+          return;
+        }
+        state.remainingSeconds--;
+        updateTimerDisplay();
+        if (state.remainingSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      timerText.textContent = formatTime(Math.max(0, state.remainingSeconds));
+      if (state.remainingSeconds <= 300) {
+        timerBox.classList.add("warning");
+      } else {
+        timerBox.classList.remove("warning");
+      }
+    }
+
+    document.getElementById("startForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const kelas = document.getElementById("studentClass").value;
+      const absen = document.getElementById("studentAbsen").value;
+
+      state.student = { name, kelas, absen };
+      state.currentIndex = 0;
+      state.answers = Array(TOTAL_QUESTIONS).fill(null);
+      state.doubts = Array(TOTAL_QUESTIONS).fill(false);
+      state.remainingSeconds = DURATION_SECONDS;
+      state.finished = false;
+
+      studentBadge.textContent = `${name} (${kelas} • No. ${absen})`;
+      studentBadge.classList.remove("hidden");
+      timerBox.classList.remove("hidden");
+
+      loginScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      examScreen.classList.remove("hidden");
+
+      buildNumberGrid();
+      renderQuestion(0);
+      startTimer();
+    });
+
+    function buildNumberGrid() {
+      numberGrid.innerHTML = "";
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "num-btn";
+        btn.textContent = i + 1;
+        btn.addEventListener("click", () => renderQuestion(i));
+        numberGrid.appendChild(btn);
+      }
+      updateNumberGrid();
+    }
+
+    function updateNumberGrid() {
+      const buttons = numberGrid.querySelectorAll(".num-btn");
+      let answeredCount = 0;
+      buttons.forEach((btn, idx) => {
+        btn.classList.remove("answered", "doubt", "current");
+        if (state.answers[idx] !== null) {
+          btn.classList.add("answered");
+          answeredCount++;
+        }
+        if (state.doubts[idx]) {
+          btn.classList.add("doubt");
+        }
+        if (idx === state.currentIndex) {
+          btn.classList.add("current");
+        }
+      });
+      progressSummary.innerHTML = `Terjawab: <strong>${answeredCount}</strong> / ${TOTAL_QUESTIONS} soal`;
+    }
+
+    function renderQuestion(index) {
+      state.currentIndex = index;
+      const item = QUESTIONS[index];
+
+      qNumberLabel.textContent = `Soal Nomor ${item.num} dari ${TOTAL_QUESTIONS}`;
+      qTopicTag.textContent = item.materi;
+
+      if (item.stimulus) {
+        stimulusContent.textContent = item.stimulus;
+        stimulusBox.classList.remove("hidden");
+      } else {
+        stimulusBox.classList.add("hidden");
+      }
+
+      qText.textContent = item.q;
+      optionsList.innerHTML = "";
+
+      ["A", "B", "C", "D", "E"].forEach((letter) => {
+        if (!item.options[letter]) return;
+        const optDiv = document.createElement("div");
+        optDiv.className = "option-item" + (state.answers[index] === letter ? " selected" : "");
+        optDiv.innerHTML = `
+          <span class="option-letter">${letter}</span>
+          <span>${item.options[letter]}</span>
+        `;
+        optDiv.addEventListener("click", () => {
+          state.answers[index] = letter;
+          renderQuestion(index);
+          updateNumberGrid();
+        });
+        optionsList.appendChild(optDiv);
+      });
+
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === TOTAL_QUESTIONS - 1;
+
+      if (state.doubts[index]) {
+        doubtBtn.textContent = "✓ Ditandai Ragu-ragu";
+      } else {
+        doubtBtn.textContent = "⚑ Ragu-ragu";
+      }
+
+      updateNumberGrid();
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) renderQuestion(state.currentIndex - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (state.currentIndex < TOTAL_QUESTIONS - 1) renderQuestion(state.currentIndex + 1);
+    });
+
+    doubtBtn.addEventListener("click", () => {
+      state.doubts[state.currentIndex] = !state.doubts[state.currentIndex];
+      renderQuestion(state.currentIndex);
+      updateNumberGrid();
+    });
+
+    openFinishModalBtn.addEventListener("click", () => {
+      const answered = state.answers.filter((a) => a !== null).length;
+      const unanswered = TOTAL_QUESTIONS - answered;
+      modalSummaryText.innerHTML = `
+        Anda telah menjawab <strong>${answered}</strong> dari <strong>${TOTAL_QUESTIONS}</strong> soal
+        (belum dijawab: <strong>${unanswered}</strong> soal).<br /><br />
+        Yakin ingin mengumpulkan jawaban sekarang?
+      `;
+      finishModal.classList.remove("hidden");
+    });
+
+    cancelFinishBtn.addEventListener("click", () => {
+      finishModal.classList.add("hidden");
+    });
+
+    confirmFinishBtn.addEventListener("click", () => {
+      finishModal.classList.add("hidden");
+      submitExam(false);
+    });
+
+    function submitExam(autoByTime) {
+      state.finished = true;
+      clearInterval(state.timerInterval);
+
+      let correct = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (state.answers[idx] === q.ans) {
+          correct++;
+        }
+      });
+
+      const wrong = TOTAL_QUESTIONS - correct;
+      const score = ((correct / TOTAL_QUESTIONS) * 100).toFixed(1);
+      const passed = parseFloat(score) >= 75;
+
+      examScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      document.getElementById("resultIdentity").textContent =
+        `${state.student.name} • ${state.student.kelas} • Absen ${state.student.absen}${autoByTime ? " (Waktu Habis - Otomatis Dikumpulkan)" : ""}`;
+
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("correctCount").textContent = correct;
+      document.getElementById("wrongCount").textContent = wrong;
+
+      const passEl = document.getElementById("passStatus");
+      if (passed) {
+        passEl.textContent = "LULUS KKM";
+        passEl.style.color = "var(--primary-light)";
+      } else {
+        passEl.textContent = "BELUM KKM";
+        passEl.style.color = "var(--danger)";
+      }
+
+      renderReview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReview() {
+      const container = document.getElementById("reviewContainer");
+      container.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = state.answers[idx];
+        const isCorrect = userAns === q.ans;
+
+        const card = document.createElement("div");
+        card.className = "review-item " + (isCorrect ? "correct" : "wrong");
+
+        const userLabel = userAns
+          ? `${userAns}. ${q.options[userAns]}`
+          : "Tidak dijawab";
+        const rightLabel = `${q.ans}. ${q.options[q.ans]}`;
+
+        card.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+            <strong>No. ${q.num} • <span style="color: var(--info);">${q.materi}</span></strong>
+            <span class="badge-status ${isCorrect ? "ok" : "no"}">${isCorrect ? "BENAR (+2)" : "SALAH / KOSONG"}</span>
+          </div>
+          ${q.stimulus ? `<div style="font-size: 0.88rem; background: #f8fafc; padding: 10px; border-radius: 8px; margin-bottom: 8px; white-space: pre-line;">${q.stimulus}</div>` : ""}
+          <p style="font-weight: 600; margin-bottom: 8px;">${q.q}</p>
+          <p style="font-size: 0.9rem;">Jawaban Anda: <strong>${userLabel}</strong></p>
+          <p style="font-size: 0.9rem; color: var(--primary);">Kunci Jawaban: <strong>${rightLabel}</strong></p>
+          <div class="pembahasan-box">
+            <strong>Pembahasan:</strong> ${q.pembahasan}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      resultScreen.classList.add("hidden");
+      studentBadge.classList.add("hidden");
+      timerBox.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
